@@ -1,0 +1,1071 @@
+/* ── Shared case-study pieces (Aggro, DeBuddy, Sweepy) ──
+   Uses the portfolio's own plum, like every other project page. */
+
+.cs-aggro,
+.cs-debuddy,
+.cs-sweepy {
+  --cs-accent: #9b6fae; /* same as the box labels on DormMate */
+  --cs-strong: #642052; /* project title plum */
+  --cs-tint: #f4ecf1;
+}
+
+/* Cards (boxed look comes from project.css) */
+.cs-box {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1.5rem;
+}
+
+.cs-box p,
+.cs-box li {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+
+.cs-box ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.cs-box-label {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--cs-accent);
+}
+
+.cs-box-title {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.cs-box--tint {
+  background: var(--cs-tint) !important;
+  box-shadow: none !important;
+}
+
+/* Grids */
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+}
+
+.cs-grid--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+/* Exactly two per row; one per row on phones */
+.cs-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 40rem) {
+  .cs-grid--2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cs-grid + .cs-grid,
+.cs-grid + .spec-intro,
+.cs-grid + .project-figure,
+.project-figure + .cs-grid,
+.cs-pair + .cs-grid,
+.cs-table + .cs-grid {
+  margin-top: 1.25rem;
+}
+
+.cs-subhead {
+  margin: 2.25rem 0 1rem;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* Big numbers */
+.cs-stat-n {
+  font-family: var(--font-body);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cs-strong);
+}
+
+/* A single statement (HMW, elevator pitch, direction) */
+.cs-statement {
+  margin: 0;
+  padding: 1.75rem 2rem;
+  border-left: 0.25rem solid var(--cs-accent);
+  border-radius: 0 var(--box-radius) var(--box-radius) 0;
+  background: var(--cs-tint);
+  font-family: "Newsreader", serif;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+.cs-statement + .cs-grid,
+.cs-statement + .cs-subhead {
+  margin-top: 1.5rem;
+}
+
+/* Persona quote */
+.cs-quote {
+  font-family: "Newsreader", serif !important;
+  font-style: italic;
+  font-size: 1.125rem !important;
+  color: var(--cs-strong) !important;
+}
+
+/* Two figures side by side (wireframe → final) */
+.cs-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Show each screenshot whole: no cropping */
+.cs-pair {
+  align-items: start;
+}
+
+.cs-pair-note {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.cs-pair-note span {
+  font-weight: 400;
+  color: #555;
+}
+
+/* Feature row: text beside an image */
+.cs-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 1.5rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.cs-feature .project-figure {
+  margin: 0;
+}
+
+/* Image on the left (wider), text on the right */
+.cs-feature--media-first {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+@media (max-width: 56rem) {
+  .cs-feature,
+  .cs-feature--media-first {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Testing issues table */
+.cs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--box-bg);
+  border-radius: var(--box-radius);
+  box-shadow: var(--box-shadow);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 0.0625rem solid #efe8e4;
+  color: #1a1a1a;
+}
+
+.cs-table th {
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: var(--label-spacing);
+  text-transform: uppercase;
+  color: var(--cs-accent);
+  background: var(--cs-tint);
+}
+
+.cs-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.cs-table td:first-child {
+  font-weight: 600;
+}
+
+.cs-table-wrap {
+  overflow-x: auto;
+}
+
+.cs-sev {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cs-sev--high {
+  background: #fbeae8;
+  color: #a62d24;
+}
+
+.cs-sev--medium {
+  background: #fdf3e1;
+  color: #8a5a12;
+}
+
+.cs-sev--low {
+  background: #e7f6ee;
+  color: #1e7a4f;
+}
+
+/* Inline chips (sources, tools in text) */
+.cs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cs-chip {
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: var(--cs-tint);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: #1a1a1a;
+}
+
+/* Links and CTA buttons */
+.cs-link {
+  color: var(--cs-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 999px;
+  background: var(--cs-accent);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.cs-btn:hover {
+  opacity: 0.88;
+}
+
+.cs-btn--ghost {
+  background: transparent;
+  color: var(--cs-accent);
+  box-shadow: inset 0 0 0 0.09rem var(--cs-accent);
+}
+
+/* Type samples */
+.cs-font-poppins {
+  font-family: "Poppins", sans-serif !important;
+}
+
+.cs-font-dmsans {
+  font-family: "DM Sans", sans-serif !important;
+}
+
+.cs-font-nunito {
+  font-family: "Nunito", sans-serif !important;
+}
+
+/* Final Design for app screens: a simple grid of phones, name below each */
+.cs-phones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.cs-phone {
+  margin: 0;
+  display: grid;
+  gap: 0.875rem;
+  justify-items: center;
+  align-content: start;
+}
+
+.cs-phone img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1.5rem;
+  border: 0.125rem solid #e4ded3; /* DeBuddy border/default */
+}
+
+.cs-phone figcaption {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+@media (max-width: 36rem) {
+  .cs-phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+}
+
+/* Experience flow: one journey, two lanes (Aggro) */
+.cs-flow {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 1rem;
+}
+
+.cs-flow-lanes,
+.cs-flow-stages,
+.cs-flow-stage {
+  display: grid;
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
+}
+
+.cs-flow-stages {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-flow-lane {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e6dfe3;
+  font-family: var(--font-body);
+}
+
+.cs-flow-lane strong {
+  font-size: 1rem;
+  color: #1a1a1a;
+}
+
+.cs-flow-lane span {
+  font-size: var(--text-small);
+  color: #6b6b6b;
+}
+
+.cs-flow-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.cs-flow-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  background: var(--cs-strong);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+
+.cs-flow-think,
+.cs-flow-does {
+  padding-top: 1rem;
+  border-top: 1px solid #e6dfe3;
+}
+
+.cs-flow-think {
+  padding-bottom: 1rem;
+}
+
+.cs-flow-card {
+  flex: 1;
+  padding: 0.875rem;
+  background: #fff;
+  border: 1px solid #ece4e8;
+  border-radius: 0.875rem;
+}
+
+.cs-flow-quote {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1a1a1a;
+}
+
+.cs-flow-note {
+  margin: 0;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: #6b6b6b;
+}
+
+.cs-flow-think {
+  display: flex;
+  flex-direction: column;
+}
+
+.cs-flow-chips {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-flow-chips li {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.625rem;
+  background: var(--cs-tint);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--cs-strong);
+}
+
+/* Lane names repeat inside each stage only when stacked */
+.cs-flow-tag {
+  display: none;
+}
+
+@media (max-width: 56rem) {
+  .cs-flow {
+    display: block;
+  }
+
+  .cs-flow-lanes {
+    display: none;
+  }
+
+  .cs-flow-stages,
+  .cs-flow-stage {
+    display: block;
+  }
+
+  .cs-flow-stage + .cs-flow-stage {
+    margin-top: 1.75rem;
+  }
+
+  .cs-flow-step {
+    margin-bottom: 0.75rem;
+  }
+
+  .cs-flow-think,
+  .cs-flow-does {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .cs-flow-tag {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8a7f86;
+  }
+
+  .cs-flow-chips {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+/* Website architecture: site map built in HTML (Aggro) */
+.cs-map {
+  --map-line: #d9cdd4;
+  --map-gap: 0.875rem;
+  --map-cols: 5;
+  font-family: var(--font-body);
+}
+
+.cs-map-entry {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.cs-map-entry > * {
+  align-self: center;
+}
+
+.cs-map-node {
+  display: inline-block;
+  padding: 0.625rem 1rem;
+  border: 1px solid #e6dfe3;
+  border-radius: 0.625rem;
+  background: #fff;
+  font-size: var(--text-small);
+  color: #1a1a1a;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cs-map-node--start {
+  border-color: var(--cs-strong);
+  background: var(--cs-strong);
+  color: #fff;
+  font-weight: 600;
+}
+
+.cs-map-node--soft {
+  border-color: #dccbd6;
+  background: var(--cs-tint);
+  color: var(--cs-strong);
+  font-weight: 600;
+}
+
+.cs-map-arrow {
+  color: #a8959f;
+  font-size: 1.25rem;
+}
+
+.cs-map-node small {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.cs-map-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: 1.75rem 0 0;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: #6b6b6b;
+}
+
+.cs-map-choices {
+  display: grid;
+  gap: 0.5rem;
+}
+
+/* Dashboard sits centred in its cell; the stem runs down to the bar */
+.cs-map-entry > .cs-map-hub {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cs-map-fill,
+.cs-map-stem {
+  flex: 1;
+}
+
+.cs-map-stem {
+  width: 2px;
+  min-height: 1.25rem;
+  background: var(--map-line);
+}
+
+.cs-map-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--map-cols), minmax(0, 1fr));
+  gap: 0 var(--map-gap);
+  margin: 0;
+  padding: 1.25rem 0 0;
+  list-style: none;
+}
+
+/* Bar joining the five tabs, from the first centre to the last */
+.cs-map-tabs::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc((100% - (var(--map-cols) - 1) * var(--map-gap)) / (2 * var(--map-cols)));
+  right: calc((100% - (var(--map-cols) - 1) * var(--map-gap)) / (2 * var(--map-cols)));
+  height: 2px;
+  background: var(--map-line);
+}
+
+.cs-map-tab {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.cs-map-tab::before {
+  content: "";
+  position: absolute;
+  top: -1.25rem;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 1.25rem;
+  background: var(--map-line);
+}
+
+.cs-map-head {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--cs-accent);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cs-map-items {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 0 0.75rem;
+  padding: 0 0 0 0.875rem;
+  border-left: 2px solid var(--map-line);
+  list-style: none;
+}
+
+.cs-map-items li {
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e6dfe3;
+  border-radius: 0.625rem;
+  background: #fff;
+  font-size: var(--text-small);
+  color: #1a1a1a;
+}
+
+.cs-map-items li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-0.875rem - 2px);
+  width: 0.875rem;
+  height: 2px;
+  background: var(--map-line);
+}
+
+@media (max-width: 56rem) {
+  .cs-map-entry {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cs-map-arrow {
+    transform: rotate(90deg);
+  }
+
+  .cs-map-entry > .cs-map-hub {
+    align-self: center;
+  }
+
+  .cs-map-fill,
+  .cs-map-stem {
+    display: none;
+  }
+
+  .cs-map-tabs {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: 1.5rem var(--map-gap);
+  }
+
+  .cs-map-tabs::before,
+  .cs-map-tab::before {
+    display: none;
+  }
+}
+
+/* DeBuddy app flow: a node diagram in the app's own colours */
+.db-dia {
+  --db-slate: #2d3a47;
+  --db-stem: #5e6b45;
+  --db-line: #b9c2a0;
+  display: grid;
+  grid-template-columns: 12.5rem 2.5rem minmax(0, 1fr);
+  align-items: center;
+  font-family: var(--font-body);
+  color: var(--db-slate);
+}
+
+.db-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border: 1.5px solid #d9d2c5;
+  border-radius: 999px;
+  background: #fff;
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.db-node i {
+  font-size: 1.125rem;
+  color: var(--db-stem);
+}
+
+.db-node--hub {
+  padding: 0.875rem 1.25rem;
+  border-color: var(--db-stem);
+  background: var(--db-stem);
+  color: #fff;
+  font-size: 1rem;
+}
+
+.db-node--hub i {
+  color: #fff;
+}
+
+.db-node--notice {
+  flex-wrap: wrap;
+  border-radius: 1rem;
+  border-color: var(--db-slate);
+  background: var(--db-slate);
+  color: #fff;
+  white-space: normal;
+}
+
+.db-node--notice i {
+  color: #a8b58a;
+}
+
+.db-node--notice small {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.db-dia-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* Arrows between entry nodes: a line with a head */
+.db-dia-down,
+.db-dia-up {
+  position: relative;
+  align-self: center;
+  width: 2px;
+  height: 1.75rem;
+  background: var(--db-line);
+}
+
+.db-dia-down::after,
+.db-dia-up::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--db-line);
+  border-bottom: 2px solid var(--db-line);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.db-dia-down::after {
+  bottom: 0;
+}
+
+.db-dia-up {
+  background: none;
+  border-left: 2px dashed var(--db-line);
+  width: 0;
+}
+
+.db-dia-up::after {
+  top: 0;
+  transform: translateX(-50%) rotate(-135deg);
+}
+
+/* Garden to the branch spine */
+.db-dia-link {
+  height: 2px;
+  background: var(--db-line);
+}
+
+.db-dia-branches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.db-branch {
+  --tint: #e3e8d6;
+  --ink: var(--db-stem);
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1.5rem;
+  padding: 0.625rem 0 0.625rem 1.5rem;
+}
+
+.db-branch--plan {
+  --tint: #f8e7b8;
+  --ink: #8b6a1f;
+}
+
+.db-branch--support {
+  --tint: #f1dcde;
+  --ink: #9a4f58;
+}
+
+.db-branch--profile {
+  --tint: #e6ddf3;
+  --ink: #6f5a96;
+}
+
+/* The big + in the nav bar */
+.db-branch--add {
+  --tint: #d5dae0;
+  --ink: var(--db-slate);
+}
+
+.db-branch--add .db-node--tab {
+  background: var(--db-slate);
+}
+
+.db-branch--add .db-node--tab i,
+.db-branch--add .db-node--tab strong {
+  color: #fff;
+}
+
+.db-branch--add .db-node--tab > span {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Spine: each row draws its own piece, so it runs centre to centre */
+.db-branch::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--db-line);
+}
+
+.db-branch:first-child::before {
+  top: 50%;
+}
+
+.db-branch:last-child::before {
+  bottom: 50%;
+}
+
+/* Tick from spine to tab node */
+.db-branch::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 1px);
+  width: 1.5rem;
+  height: 2px;
+  background: var(--db-line);
+}
+
+.db-node--tab {
+  position: relative;
+  justify-content: flex-start;
+  gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1rem;
+  border-color: transparent;
+  background: var(--tint);
+  text-align: left;
+}
+
+.db-node--tab i {
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+
+.db-node--tab > span {
+  display: grid;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: #6b7480;
+}
+
+.db-node--tab strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--db-slate);
+}
+
+/* Line from the tab out to its features */
+.db-node--tab::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: calc(50% - 1px);
+  width: 1.5rem;
+  border-top: 2px dashed color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.db-leaves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 1rem;
+  list-style: none;
+}
+
+.db-leaves li {
+  padding: 0.375rem 0.75rem;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 999px;
+  background: #fff;
+  font-size: var(--text-small);
+  color: var(--db-slate);
+}
+
+@media (max-width: 56rem) {
+  .db-dia {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .db-dia-entry {
+    max-width: 18rem;
+  }
+
+  .db-dia-link,
+  .db-branch::before,
+  .db-branch::after {
+    display: none;
+  }
+
+  .db-dia-branches {
+    margin-top: 1.5rem;
+  }
+
+  .db-branch {
+    grid-template-columns: 1fr;
+    row-gap: 0.625rem;
+    padding: 0.75rem 0;
+  }
+
+  .db-node--tab {
+    justify-self: start;
+  }
+
+  .db-node--tab::after {
+    display: none;
+  }
+}
+
+.db-why-callout {
+  margin-top: 1.75rem;
+}
+
+/* Design rationale: a phone screen beside the reasons */
+.db-why {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+  gap: 1.25rem;
+}
+
+.db-why-card {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.25rem;
+  border-radius: var(--box-radius, 1.125rem);
+  background: var(--box-bg, #fff);
+}
+
+.db-why-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1.125rem;
+  border: 0.125rem solid #e4ded3;
+}
+
+.db-why-card ul,
+#design-rationale .cs-box ul {
+  margin: 0.625rem 0 0;
+  padding-left: 1.125rem;
+  display: grid;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: #333;
+}
+
+#design-rationale .cs-box p {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 30rem) {
+  .db-why-card {
+    grid-template-columns: 1fr;
+  }
+
+  .db-why-card img {
+    max-width: 12rem;
+  }
+}

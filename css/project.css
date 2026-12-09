@@ -328,7 +328,7 @@
 
 .section-label {
   font-family: var(--font-body);
-  font-size: var(--text-label);
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: var(--label-spacing);
   text-transform: uppercase;
@@ -1230,6 +1230,8 @@
 .project-content .dm-overview-card,
 .project-content .dm-box,
 .project-content .ym-box,
+.project-content .cs-box,
+.project-content .cs-table,
 .project-content .project-figure,
 .project-content .project-video {
   background: var(--box-bg);
