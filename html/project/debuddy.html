@@ -491,6 +491,105 @@
             </div>
           </div>
 
+          <!-- Design system -->
+          <div class="project-typespec" id="design-system">
+            <p class="section-label">Design System</p>
+            <p class="spec-intro">
+              We built shared Figma components with variants for every state,
+              and reused them on every screen for a consistent UI. Each sample
+              below uses the app's real colours and states.
+            </p>
+            <div class="dbs">
+              <div class="dbs-tile dbs-tile--wide">
+                <span class="dbs-name">Nav bar <small>4 variants · one per active tab</small></span>
+                <img class="dbs-nav" src="../../image/debuddy/ds/nav.webp" alt="DeBuddy nav bar: Garden, Plan, a big + button, Support and Profile, with Garden active" />
+                <p class="dbs-note">Four places and a big + in the middle. The active tab turns bold slate.</p>
+              </div>
+
+              <div class="dbs-tile">
+                <span class="dbs-name">Task row <small>To do · Done · A bit</small></span>
+                <div class="dbs-stack">
+                  <div class="dbs-task"><span class="dbs-check"></span><span class="dbs-task-text"><strong>Drink a glass of water</strong>8:00 am · Nourish</span><span class="dbs-pill">Not yet</span></div>
+                  <div class="dbs-task is-done"><span class="dbs-check"><i class="ri-check-line" aria-hidden="true"></i></span><span class="dbs-task-text"><strong>Drink a glass of water</strong>8:00 am · Nourish</span><span class="dbs-pill dbs-pill--leaf">Leaf grown</span></div>
+                  <div class="dbs-task is-bit"><span class="dbs-check"><span></span></span><span class="dbs-task-text"><strong>Drink a glass of water</strong>8:00 am · Nourish</span><span class="dbs-pill dbs-pill--half">Half leaf</span></div>
+                </div>
+                <p class="dbs-note">“A bit” is its own state, so partial effort still earns half a leaf.</p>
+              </div>
+
+              <div class="dbs-tile">
+                <span class="dbs-name">Plant picker <small>8 variants · one per plant</small></span>
+                <div class="dbs-chips">
+                    <span class="dbs-chip"><img src="../../image/debuddy/ds/flower-lavender.webp" alt="" />Rest</span>
+                    <span class="dbs-chip is-on"><img src="../../image/debuddy/ds/flower-sunflower.webp" alt="" />Nourish</span>
+                    <span class="dbs-chip"><img src="../../image/debuddy/ds/flower-lily.webp" alt="" />Fresh up</span>
+                    <span class="dbs-chip"><img src="../../image/debuddy/ds/flower-daisy.webp" alt="" />Move</span>
+                    <span class="dbs-chip"><img src="../../image/debuddy/ds/flower-agapanthus.webp" alt="" />Baby</span>
+                    <span class="dbs-chip"><img src="../../image/debuddy/ds/flower-sweet-pea.webp" alt="" />Connect</span>
+                    <span class="dbs-chip"><img src="../../image/debuddy/ds/flower-iris.webp" alt="" />Me time</span>
+                    <span class="dbs-chip"><img src="../../image/debuddy/ds/flower-rose.webp" alt="" />Custom</span>
+                </div>
+                <p class="dbs-note">Nourish grows a Sunflower: warmth and lasting strength.</p>
+              </div>
+
+              <div class="dbs-tile">
+                <span class="dbs-name">Buttons <small>Primary · Secondary</small></span>
+                <div class="dbs-stack">
+                  <span class="dbs-btn">Plant it</span>
+                  <span class="dbs-btn dbs-btn--secondary">Plant it</span>
+                </div>
+                <p class="dbs-note">Full-width pills, with a pressed state for each.</p>
+              </div>
+
+              <div class="dbs-tile">
+                <span class="dbs-name">Energy picker <small>Low · Some · Okay</small></span>
+                <div class="dbs-seg"><span>Low</span><span class="is-on">Some</span><span>Okay</span></div>
+                <span class="dbs-name dbs-name--sub">Moment picker <small>5 variants</small></span>
+                <div class="dbs-chips">
+                  <span class="dbs-chip is-on">After a feed</span>
+                  <span class="dbs-chip">When baby naps</span>
+                  <span class="dbs-chip">Morning</span>
+                  <span class="dbs-chip">Evening</span>
+                  <span class="dbs-chip">Custom time</span>
+                </div>
+              </div>
+
+              <div class="dbs-tile">
+                <span class="dbs-name">Toggle <small>On · Off</small></span>
+                <div class="dbs-toggles">
+                  <span class="dbs-toggle is-on"></span>
+                  <span class="dbs-toggle"></span>
+                </div>
+                <span class="dbs-name dbs-name--sub">Frequency <small>4 variants</small></span>
+                <div class="dbs-chips">
+                  <span class="dbs-chip">Once</span>
+                  <span class="dbs-chip is-on">Every day</span>
+                  <span class="dbs-chip">Weekdays</span>
+                  <span class="dbs-chip">Weekend</span>
+                </div>
+              </div>
+
+              <div class="dbs-tile">
+                <span class="dbs-name">Plant pot <small>Seed · Sprout · Leafy · Blooming</small></span>
+                <img class="dbs-pots" src="../../image/debuddy/ds/pots.webp" alt="Four plant pot stages: a seed, a sprout with two leaves, a leafy plant and a plant in bloom" />
+                <p class="dbs-note">Five leaves turn into a flower. Nothing wilts: a plant just rests until you come back.</p>
+              </div>
+
+              <div class="dbs-tile dbs-tile--wide">
+                <span class="dbs-name">Flowers <small>8 species · one per kind of task</small></span>
+                <ul class="dbs-flowers">
+                  <li><img src="../../image/debuddy/ds/flower-lavender.webp" alt="" /><strong>Lavender</strong>Rest</li>
+                  <li><img src="../../image/debuddy/ds/flower-sunflower.webp" alt="" /><strong>Sunflower</strong>Nourish</li>
+                  <li><img src="../../image/debuddy/ds/flower-lily.webp" alt="" /><strong>Lily of the valley</strong>Fresh up</li>
+                  <li><img src="../../image/debuddy/ds/flower-daisy.webp" alt="" /><strong>Daisy</strong>Move</li>
+                  <li><img src="../../image/debuddy/ds/flower-agapanthus.webp" alt="" /><strong>Agapanthus</strong>Baby</li>
+                  <li><img src="../../image/debuddy/ds/flower-sweet-pea.webp" alt="" /><strong>Sweet pea</strong>Connect</li>
+                  <li><img src="../../image/debuddy/ds/flower-iris.webp" alt="" /><strong>Iris</strong>Me time</li>
+                  <li><img src="../../image/debuddy/ds/flower-rose.webp" alt="" /><strong>Rose</strong>Custom</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
           <!-- Colour -->
           <div class="project-colorspec" id="color-palette">
             <p class="section-label">Colour Palette</p>
